@@ -22,8 +22,8 @@ jobs:
           - tinygo
           - wazero
         os:
-          - macos-15
-          - ubuntu-24.04
+          - macos-26
+          - ubuntu-26.04
           - windows-2025
         exclude:
           # cgo on Windows currently fails mysteriously, same as the other wasilibs repos.
@@ -31,9 +31,9 @@ jobs:
             mode: cgo
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: curioswitch/go-build/.github/actions/setup-go@432d6c326402347b1f6ec5875fbdda8d0cedc54d # v0.10.0
+      - uses: curioswitch/go-build/.github/actions/setup-go@e151a96f399e0e8b3759eab1a06cd804b78fccab # v0.12.0
 
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         if: ${{ matrix.mode == 'cgo' }}
         with:
           toolchain: stable${{ startsWith(matrix.os, 'windows') && '-gnu' || '' }}
@@ -58,7 +58,7 @@ jobs:
 
       - name: setup tinygo
         if: ${{ matrix.mode == 'tinygo' }}
-        uses: acifani/setup-tinygo@f51bf108c9895381060398804ce6cf6f62692106 # v3.0.1
+        uses: acifani/setup-tinygo@38000e61e8dc05c6bb81e674cb8cbc5e4bfc7d99 # v3.0.2
         with:
           tinygo-version: 0.44.0
       - name: setup wasmtime for tinygo
