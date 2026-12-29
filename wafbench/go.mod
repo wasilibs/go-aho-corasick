@@ -3,7 +3,7 @@ module github.com/wasilibs/go-aho-corasick/wafbench
 go 1.26.0
 
 require (
-	github.com/bmatcuk/doublestar/v4 v4.10.7
+	github.com/bmatcuk/doublestar/v4 v4.10.9
 	github.com/corazawaf/coraza-coreruleset/v4 v4.25.0
 	github.com/corazawaf/coraza/v3 v3.9.0
 	github.com/coreruleset/albedo v0.3.0
